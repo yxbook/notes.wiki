@@ -12,6 +12,7 @@ wiki文档
 *  [字符串工具处理类、身份证加密](validate)
 *  [Maven私服搭建Nexus](nexus)
 *  [Redis缓存](redis)
+*  [zookeeper](zookeeper)
 *  [Ehcache缓存+Springboot](ehcache)
 *  [数据结构](datagroup)
 *  [分布式自增ID](snowflake)
