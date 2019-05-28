@@ -1,5 +1,13 @@
 Centos7安装RabbitMq
 https://blog.csdn.net/zhaogangyyxf/article/details/79614464
+```
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_211
+export JRE_HOME=${JAVA_HOME}/jre
+export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
+export PATH=/usr/local/php/bin:/usr/local/nginx/sbin:/usr/local/mysql/bin:${JAVA_HOME}/bin:$PATH
+
+
+```
 
 # Linux基本操作命令
 ```
