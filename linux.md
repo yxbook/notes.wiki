@@ -224,7 +224,8 @@ Centos 的linux
 yum install java
 
 验证 java -version
-
+Ubuntu 14.04 LTS安装Oracle JDK 1.8
+https://www.linuxidc.com/Linux/2014-11/109216.htm
 8、 安装git
 
    yum install git
