@@ -1,13 +1,5 @@
 Centos7安装RabbitMq
 https://blog.csdn.net/zhaogangyyxf/article/details/79614464
-```
-export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_211
-export JRE_HOME=${JAVA_HOME}/jre
-export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
-export PATH=/usr/local/php/bin:/usr/local/nginx/sbin:/usr/local/mysql/bin:${JAVA_HOME}/bin:$PATH
-
-
-```
 
 # Linux基本操作命令
 ```
@@ -234,6 +226,16 @@ yum install java
 验证 java -version
 Ubuntu 14.04 LTS安装Oracle JDK 1.8
 https://www.linuxidc.com/Linux/2014-11/109216.htm
+
+```
+export JAVA_HOME=/usr/lib/jvm/jdk1.8.0_211
+export JRE_HOME=${JAVA_HOME}/jre
+export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
+export PATH=/usr/local/php/bin:/usr/local/nginx/sbin:/usr/local/mysql/bin:${JAVA_HOME}/bin:$PATH
+
+
+```
+
 8、 安装git
 
    yum install git
