@@ -13,6 +13,7 @@ wiki文档
 *  [Maven私服搭建Nexus](nexus)
 *  [Redis缓存](redis)
 *  [zookeeper](zookeeper)
+*  [kafka](kafka)
 *  [Ehcache缓存+Springboot](ehcache)
 *  [数据结构](datagroup)
 *  [分布式自增ID](snowflake)
