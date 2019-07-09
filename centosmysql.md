@@ -5,7 +5,7 @@
 ## 2、rpm -ivh mysql57-community-release-el7-8.noarch.rpm
 ## 3、yum -y install mysql-server
 ## 4、配置  my.cnf   vim /etc/my.cnf 修改编码utf8
-![](11.png)
+![](image/11.png)
 ```
 默认配置文件路径： 
 配置文件：/etc/my.cnf 

@@ -120,4 +120,4 @@ synchronized， lock， atomic
 对象和类的差别class  new object
 
 
-![多线程](thead.png)
+![多线程](image/thead.png)

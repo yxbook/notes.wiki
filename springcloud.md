@@ -1,22 +1,22 @@
 # SpringCloud学习笔记
 
 ## 微服务项目架构图
-![](7.png)
+![](image/7.png)
 
 
 ## 简单的微服务架构图
-![](6.png)
+![](image/6.png)
 
 
 ## 单体架构图
-![](8.png)
+![](image/8.png)
 
 ## 熔断器原理
-![](9.png)
+![](image/9.png)
 
 
 ## 限流拦截器-令牌桶原理
-![](10.png)
+![](image/10.png)
 
 
 ```
@@ -224,16 +224,3 @@ public class ApiGatewayApplication {
 
 
 ````
-
-
-
-
-
-
-
-
-
-
-
-
-

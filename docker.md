@@ -1,10 +1,10 @@
 # Docker
 
 ## Docker架构原理
-![](3.png)
+![](image/3.png)
 
 ## Docker网络映射
-![](5.png)
+![](image/5.png)
 
 ## docker学习笔记
 ```

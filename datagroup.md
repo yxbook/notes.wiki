@@ -13,8 +13,8 @@ https://www.cs.usfca.edu/~galles/visualization/Algorithms.html
 数组、链表、栈和队列是最基本的数据结构，任何程序语言都会涉及到其中的一种或多种
 
 ```
-![数组](16.png)
+![数组](iamge/16.png)
 
-![链表](17.png)
+![链表](image/17.png)
 
-![栈堆](18.png)
+![栈堆](image/18.png)

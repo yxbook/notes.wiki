@@ -44,7 +44,7 @@ https://github.com/ingokegel/jclasslib/releases
 ## 什么是类加载器
 http://www.importnew.com/25295.html
 
-![classload](classload.png)
+![classload](image/classload.png)
 
 当一个类加载器收到类加载任务，会先交给其父类加载器去完成，因此最终加载任务都会传递到顶层的启动类加载器，只有当父类加载器无法完成加载任务时，才会尝试执行加载任务。
 
@@ -123,7 +123,7 @@ public static int value=123
 
 
 
-![jvm](jvm.png)
+![jvm](image/jvm.png)
 
 
 使用jmap -heap pid可以看堆的使用状况信息

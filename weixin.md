@@ -15,7 +15,6 @@ sunny clientid ngrokid
 
 # airdroid 软件的使用
 ```
-
 https://www.airdroid.com/zh-cn/get.html
 
 ````

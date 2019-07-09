@@ -27,26 +27,26 @@ edis 内部使用文件事件处理器 file event handler，这个文件事件�
 
 ## 为什么要用 redis /为什么要用缓存
 
-![i am image](redis1.png)
+![i am image](image/redis1.png)
 
 ## 常见数据结构及使用场景
 
-![i am image](redis2.png)
+![i am image](image/redis2.png)
 
 ## Redis设置过期时间
 
-![i am image](redis3.png)
+![i am image](image/redis3.png)
 
 
 ## Redis持久化机制
 
-![i am image](redis4.png)
+![i am image](image/redis4.png)
 
 
 
 ## redis缓存雪崩应对策略
-![i am image](redis5.png)
-![i am image](redis6.png)
+![i am image](image/redis5.png)
+![i am image](image/redis6.png)
 
 ```
 首先要保证redis的高可用，可以使用redis cluster，开启redis持久化，redis之前要使用本地缓存，请求先走本地缓存，没找到再走redis
@@ -59,7 +59,7 @@ edis 内部使用文件事件处理器 file event handler，这个文件事件�
 
 ## 缓存穿透
 
-![i am image](redis7.png)
+![i am image](image/redis7.png)
 
 ```
 
@@ -70,7 +70,7 @@ edis 内部使用文件事件处理器 file event handler，这个文件事件�
 ```
 
 ##  Redis的并发竞争问题
-![i am image](redis8.png)
+![i am image](image/redis8.png)
 
 ```
 首先使用分布式锁，确保同一时间，只能有一个系统实例在操作某个key

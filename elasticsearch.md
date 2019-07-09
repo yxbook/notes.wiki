@@ -91,7 +91,7 @@ bin/elasticsearch &
 ```
 
 
-## 2、Elasticsearch-head安装、安装node
+##  2、Elasticsearch-head安装、安装node
 
   - https://github.com/mobz/elasticsearch-head
   - npm install
@@ -100,7 +100,8 @@ bin/elasticsearch &
 
 ##  3、Elasticsearch集群配置,找到config中配置文件添加以下内容，效果如下图
 
-![i am image](12.png)
+![](image/12.png)
+
 
 ### 3.1 主（配置），需要指定master
 ```

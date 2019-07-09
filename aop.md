@@ -1,7 +1,7 @@
 # AOP统一日志处理
 
 ## 1.原理图
-![](4.png)
+![](image/4.png)
 ## 2.加入maven依赖
 ```xml
 <dependency>

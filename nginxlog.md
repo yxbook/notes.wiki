@@ -30,7 +30,7 @@ log_format json   '{"@timestamp":"$time_iso8601",'
   access_log  /usr/local/nginx/logs/nginx_log.log json;
 ```
 
-![i am image](13.png)
+![i am image](image/13.png)
 
 ## 2、Logstash配置
 
@@ -69,4 +69,4 @@ output {
 
 ````
 ##  3、推送ES后Kibana展示数据
-![i am image](14.png)
+![i am image](image/14.png)

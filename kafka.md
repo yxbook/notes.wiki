@@ -24,4 +24,4 @@ http://kafka.apache.org/downloads
 
 ```
 
-集成springboot，参看notes项目
+集成springboot，参看notes

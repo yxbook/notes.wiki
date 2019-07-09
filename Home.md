@@ -14,6 +14,7 @@ wiki文档
 *  [Redis缓存](redis)
 *  [zookeeper](zookeeper)
 *  [kafka](kafka)
+*  [区块链solidity](solidity)
 *  [Ehcache缓存+Springboot](ehcache)
 *  [数据结构](datagroup)
 *  [分布式自增ID](snowflake)

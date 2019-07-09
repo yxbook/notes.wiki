@@ -13,7 +13,7 @@
 ```
 
 ##### 双向链表插入
-![双向链表](15.png)
+![双向链表](image/15.png)
 
 
 ## ConcurrentHashMap put 源码
