@@ -1,3 +1,10 @@
+#git回退版本
+```
+git log 
+git reset --hard b7477f5e7be019b8dd4e224487b9baad4774ad8a
+q
+```
+
 # git基本操作命令
 ```
  1、cd  进入工作空间目录
