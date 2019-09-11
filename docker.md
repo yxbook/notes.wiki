@@ -117,9 +117,50 @@ Successfully tagged jpress:latest
 SECURITY WARNING: You are building a Docker image from Windows against a non-Windows Docker host. All files and directories added to build context will have '-rwxr-xr-x' permissions. It is recommended to double check and reset permissions for sensitive files and directories.
 
 ----------------
+```
+
+#Dockerfile
+
+```
+
+FROM usedtolove/jre8:latest
+
+VOLUME /tmp
+
+#copy executable jar
+ADD target/*.jar app/app.jar
+
+#copy all required dependencies
+ARG DEPENDENCY=target/dependency
+COPY ${DEPENDENCY}/BOOT-INF/lib /app/lib
+COPY ${DEPENDENCY}/META-INF /app/META-INF
+COPY ${DEPENDENCY}/BOOT-INF/classes /app
+
+#entrypoint
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+
+```
 
 
+#Jekins 配置
 
+![](image/jekins1.jpg)
+![](image/jekins2.png)
+![](image/jekins3.png)
+![](image/jekins4.png)
+![](image/jekins5.png)
+```
+1、General - GitLab Connection   iamlook
+2、构建后操作
+
+
+docker stop eureka-server
+
+docker rm eureka-server
+
+docker rmi registry.cn-hangzhou.aliyuncs.com/iothub-dev/eureka-server:latest
+
+docker run -d -e "SPRING_PROFILES_ACTIVE=dev" --network=host --name eureka-server -t registry.cn-hangzhou.aliyuncs.com/iothub-dev/eureka-server:latest
 
 
 ```
