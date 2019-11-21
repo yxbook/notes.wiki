@@ -37,7 +37,7 @@ public class FlinkTableSQL {
         StreamTableEnvironment fsTableEnv = StreamTableEnvironment.create(fsEnv);
 
         FlinkKafkaConsumer010<String> kafkaConsumer = new FlinkKafkaConsumer010<>("stream-calc-test", new SimpleStringSchema(),
-                KafkaUtils.buildConsumerProperties("192.168.188.83:9092,192.168.188.81:9092,192.168.188.82:9092"));
+                KafkaUtils.buildConsumerProperties("127.0.0.1:9092"));
         //setStartFromLatest()最新记录开始
         kafkaConsumer.setStartFromLatest();
         DataStream<String> dataStream = fsEnv.addSource(kafkaConsumer);
