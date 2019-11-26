@@ -28,6 +28,59 @@ npm run start
 
 ```
 
+
+# 创建索引的方式postman或使用elasticsearch-head插件
+```
+PUT方式
+http://192.168.18876:9200/index_input_feed
+Content-Type: application/json
+```
+```json
+
+{
+    "settings":{
+        "number_of_shards":5,
+        "number_of_replicas":1
+    },
+    "mappings":{
+        "properties":{
+            "inputId":{
+                "type":"keyword"
+            },
+            "upTime":{
+                "type":"long"
+            },
+            "topicId":{
+                "type":"keyword"
+            },
+            "calTime":{
+                "type":"long"
+            },
+            "feedId":{
+                "type":"keyword"
+            },
+            "prop":{
+                "type":"keyword"
+            },
+            "upTimeStr":{
+                "type":"date",
+                "format":"yyyy-MM-dd HH:mm:ss || yyyy-MM-dd || epoch_millis"
+            },
+            "express":{
+                "type":"keyword"
+            },
+            "calTimeStr":{
+                "type":"date",
+                "format":"yyyy-MM-dd HH:mm:ss || yyyy-MM-dd || epoch_millis"
+            },
+            "value":{
+                "type":"double"
+            }
+        }
+    }
+}
+```
+
 #  set vm.max_map_count to 262144
 ```
 grep vm.max_map_count /etc/sysctl.conf
