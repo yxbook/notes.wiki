@@ -32,7 +32,7 @@ npm run start
 # 创建索引的方式postman或使用elasticsearch-head插件
 ```
 PUT方式
-http://192.168.18876:9200/index_input_feed
+http://127.0.0.1:9200/index_input_feed
 Content-Type: application/json
 ```
 ```json
