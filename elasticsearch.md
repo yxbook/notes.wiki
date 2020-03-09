@@ -223,3 +223,38 @@ output {
  elasticsearch.url: "http://localhost:9200"
 
 ```
+
+
+# es 分页查询
+```java
+
+ @Override
+    public List<EsDosagePhase> findPhaseDosage(String startTime, String endTime, String feedId) {
+        BoolQueryBuilder boolQuery = QueryBuilders.boolQuery();
+        if (null != startTime && null != endTime){
+            boolQuery.filter(QueryBuilders.rangeQuery("data_time.keyword").gte(startTime)
+                    .lte(endTime));
+            if (StringUtils.isNotEmpty(feedId)) {
+                boolQuery.must(QueryBuilders.termQuery("feed_id.keyword", feedId));
+            }
+        }
+        Pageable pageable = PageRequest.of(0, 10000);
+        SearchQuery query = new NativeSearchQueryBuilder()
+                .withQuery(boolQuery)
+                .withPageable(pageable)
+                .withSort(SortBuilders.fieldSort("data_time.keyword"))
+                .build();
+        List<EsDosagePhase> resultList = new ArrayList<>();
+        ScrolledPage<EsDosagePhase> scroll = (ScrolledPage<EsDosagePhase>) esTemplate.startScroll(SCROLL_TIMEOUT, query, EsDosagePhase.class);
+        log.info("查询总命中数：" + scroll.getTotalElements());
+        while (scroll.hasContent()) {
+            resultList.addAll(scroll.getContent());
+            //取下一页，scrollId在es服务器上可能会发生变化，需要用最新的。发起continueScroll请求会重新刷新快照保留时间
+            scroll = (ScrolledPage<EsDosagePhase>) esTemplate.continueScroll(scroll.getScrollId(), SCROLL_TIMEOUT, EsDosagePhase.class);
+        }
+        //及时释放es服务器资源
+        esTemplate.clearScroll(scroll.getScrollId());
+        return resultList.stream().sorted(Comparator.comparing(EsDosagePhase::getData_time)).collect(Collectors.toList());
+    }
+
+```
