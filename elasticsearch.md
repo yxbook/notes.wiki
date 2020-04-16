@@ -258,3 +258,203 @@ output {
     }
 
 ```
+
+
+
+# 查询  ELK日志  分页  分组
+
+```
+
+
+
+
+package cn.com.larunda.rest;
+
+import cn.com.larunda.resource.annotation.MsResource;
+import cn.com.larunda.util.IConst;
+import cn.com.larunda.util.TimeUtil;
+import cn.com.larunda.vo.TopMessageVo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.map.MultiValueMap;
+import org.elasticsearch.action.admin.indices.exists.indices.IndicesExistsRequest;
+import org.elasticsearch.action.admin.indices.exists.indices.IndicesExistsResponse;
+import org.elasticsearch.action.search.SearchRequestBuilder;
+import org.elasticsearch.action.search.SearchResponse;
+import org.elasticsearch.action.search.SearchType;
+import org.elasticsearch.client.transport.TransportClient;
+import org.elasticsearch.index.query.BoolQueryBuilder;
+import org.elasticsearch.index.query.QueryBuilders;
+import org.elasticsearch.search.SearchHit;
+import org.elasticsearch.search.aggregations.AggregationBuilders;
+import org.elasticsearch.search.aggregations.bucket.terms.Terms;
+import org.elasticsearch.search.aggregations.bucket.terms.TermsAggregationBuilder;
+import org.elasticsearch.search.sort.SortOrder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * ELK日志, 实时监控
+ *
+ * @author yx
+ * @version 1.0
+ * @since 20-3-4下午2:08
+ */
+@Slf4j
+@RestController
+@Api(description = "ELK日志-实时监控")
+@RequestMapping(IConst.API_BASE + "/log")
+public class LogController {
+
+
+    @Autowired
+    private TransportClient transportClient;
+
+    /**
+     * 实时监控列表
+     *
+     * @param
+     */
+    @GetMapping("/search")
+    @ApiOperation(value = "实时监控列表", tags = "ELK实时监控列")
+    @MsResource()
+    public JsonResult search(@RequestParam(name = "page", defaultValue = "0") int currentPage,
+                             @RequestParam(name = "size", defaultValue = "20") int pageSize) {
+
+        String index = getIndexName();
+        //判断当月索引是否存在
+        boolean exist = isExistIndex(index);
+        List<Map<String, Object>> sourceList = new ArrayList<>();
+        if (!exist) {
+            return JsonResult.ok("查询成功", sourceList);
+        }
+        SearchRequestBuilder searchRequestBuilder = transportClient.prepareSearch(index);
+        searchRequestBuilder.setSearchType(SearchType.QUERY_THEN_FETCH);
+        //排序字段
+        searchRequestBuilder.addSort("date.keyword", SortOrder.DESC);
+        BoolQueryBuilder boolQuery = QueryBuilders.boolQuery();
+        searchRequestBuilder.setQuery(QueryBuilders.matchAllQuery());
+        searchRequestBuilder.setQuery(boolQuery);
+        // 分页应用
+        searchRequestBuilder.setFrom(currentPage).setSize(pageSize);
+        // 执行搜索,返回搜索响应信息
+        SearchResponse searchResponse = searchRequestBuilder.execute().actionGet();
+        if (searchResponse.status().getStatus() == 200) {
+            for (SearchHit searchHit : searchResponse.getHits().getHits()) {
+                sourceList.add(searchHit.getSourceAsMap());
+            }
+        }
+        return JsonResult.ok("查询成功", sourceList);
+    }
+
+    private boolean isExistIndex(String index) {
+        IndicesExistsResponse inExists = transportClient.admin().indices().
+                exists(new IndicesExistsRequest(index)).actionGet();
+        return inExists.isExists();
+    }
+
+
+    /**
+     * 报警TOP值
+     *
+     * @param topSize 显示top N 条数据
+     * @param type
+     */
+    @GetMapping("/searchTop")
+    @ApiOperation(value = "当日报警TOP", tags = "当日报警TOP")
+    @MsResource()
+    public JsonResult searchDayTop(@RequestParam(name = "top", required = false, defaultValue = "3") int top,
+                                   @RequestParam(name = "type") String logStep) {
+        String index = getIndexName();
+        //判断当月索引是否存在
+        boolean exist = isExistIndex(index);
+        List<TopMessageVo> result = new ArrayList();
+        if (!exist) {
+            return JsonResult.ok("查询成功", result);
+        }
+        String startTime = null;
+        String endTime = null;
+        if (IConst.DAY.equals(logStep)) {
+            startTime = TimeUtil.getStartTimeByDay();
+            endTime = TimeUtil.getNextDayStartTime();
+        }
+
+        if (IConst.MONTH.equals(logStep)) {
+            startTime = TimeUtil.getStartTimeByMonth();
+            endTime = TimeUtil.getFirstDayOfNextMonth();
+        }
+
+        SearchRequestBuilder searchRequestBuilder = transportClient.prepareSearch(index);
+        BoolQueryBuilder queryBuilder = new BoolQueryBuilder();
+        queryBuilder.must(QueryBuilders.rangeQuery("date.keyword").gte(startTime).lt(endTime));
+        queryBuilder.must(QueryBuilders.termQuery("level.keyword", "ERROR"));
+        // 组装聚合条件，并且返回N条数据
+        TermsAggregationBuilder aggr = AggregationBuilders.terms("aggCount").field("source.keyword").size(10000);
+        searchRequestBuilder.setQuery(queryBuilder).setSize(0).addAggregation(aggr);
+        SearchResponse response = searchRequestBuilder.execute().actionGet();
+        Terms terms = response.getAggregations().get("aggCount");
+        if (null == terms.getBuckets() || terms.getBuckets().size() == 0) {
+            return JsonResult.ok("查询成功", result);
+        }
+        //取出TOP-N的服务
+        MultiValueMap mailMap = new MultiValueMap();
+        List<Long> countList = new ArrayList<>();
+        for (Terms.Bucket entry : terms.getBuckets()) {
+            mailMap.put(entry.getDocCount(), entry.getKeyAsString());
+            countList.add(entry.getDocCount());
+        }
+        //去重排序
+        List<Long> distinctList = (List<Long>) countList.stream()
+                .distinct().collect(Collectors.toList());
+        List<Long> sortList = (List<Long>) distinctList.stream()
+                .sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+        for (int i = 0; i < sortList.size(); i++) {
+            Long key = sortList.get(i);
+            List<String> collect = (List<String>) mailMap.get(key);
+            for (int j = 0; j < collect.size(); j++) {
+                TopMessageVo topMess = new TopMessageVo();
+                String msg = "服务【" + collect.get(j) + "】异常报警";
+                topMess.setMessage(msg);
+                topMess.setCount(key);
+                int topNum = i + 1;
+                topMess.setTop("Top " + topNum);
+                result.add(topMess);
+            }
+            if (i >= top - 1) {
+                break;
+            }
+        }
+        return JsonResult.ok("查询成功", result);
+    }
+
+    private String getIndexName() {
+        Calendar cal = Calendar.getInstance();
+        int year = cal.get(Calendar.YEAR);
+        int month = cal.get(Calendar.MONTH) + 1;
+        String index;
+        if (month < 10) {
+            index = "micro-kafka-log-" + year + "-0" + month;
+        } else {
+            index = "micro-kafka-log-" + year + "-" + month;
+        }
+        return index;
+    }
+
+
+}
+
+
+
+
+```
