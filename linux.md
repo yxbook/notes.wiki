@@ -1,3 +1,27 @@
+复制文件到服务器
+scp tomcat_webservice_cutover.tar.gz root@132.32.90.54:/opt
+centos7安装jdk
+
+scp jdk-8u261-linux-x64.tar.gz root@39.98.149.30:/usr/local
+
+vim /etc/profile
+
+export JAVA_HOME=/usr/java/jdk1.8.0_251
+export CLASSPATH=.:${JAVA_HOME}/jre/lib/rt.jar:${JAVA_HOME}/lib/dt.jar:${JAVA_HOME}/lib/tools.jar
+export PATH=$PATH:${JAVA_HOME}/bin
+
+source /etc/profile
+
+centos7安装maven
+wget https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
+export PATH=$PATH:/usr/local/maven3.6/bin
+
+
+
+
+
+
+
 Centos7安装RabbitMq
 https://blog.csdn.net/zhaogangyyxf/article/details/79614464
 
