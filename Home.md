@@ -1,5 +1,6 @@
 wiki文档
 ====
+*  [Linux](linux)
 *  [Atom编辑器Markdown语法](atom)
 *  [Git上传代码与基本操作命令](git)
 *  [Mysql索引原理](mysql)
