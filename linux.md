@@ -4,7 +4,7 @@
 3. systemctl stop mssql-server
 
 
-复制文件到服务器
+# 复制文件到服务器
 scp tomcat_webservice_cutover.tar.gz root@132.32.90.54:/opt
 centos7安装jdk
 
