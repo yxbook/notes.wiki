@@ -1,7 +1,7 @@
 # SQL sever 启动
-systemctl status mssql-server
-systemctl start mssql-server
-systemctl stop mssql-server
+1. systemctl status mssql-server               
+2. systemctl start mssql-server                              
+3. systemctl stop mssql-server
 
 
 复制文件到服务器
