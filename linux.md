@@ -1,4 +1,4 @@
-SQL sever 启动
+# SQL sever 启动
 systemctl status mssql-server
 systemctl start mssql-server
 systemctl stop mssql-server
