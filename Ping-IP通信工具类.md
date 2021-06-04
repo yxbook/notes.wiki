@@ -1,10 +1,13 @@
-`package cn.com.tooling.utils;
+```java
+
+
+package cn.com.tooling.utils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-/**``
+/**
  * 网络检查工具类
  * ping  ipaddress 完整返回true在线 false离线
  */
@@ -58,4 +61,7 @@ public class PingUtils {
     }
 
 }
+
+
+
 ```
