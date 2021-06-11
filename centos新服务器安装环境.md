@@ -1,3 +1,5 @@
+```java
+
 1、安装宝塔
 yum install -y wget && wget -O install.sh http://download.bt.cn/install/install_6.0.sh && sh install.sh
 
@@ -53,3 +55,5 @@ tar -zxvf apache-maven-3.6.3-bin.tar.gz -C /usr/local/maven/
 export MAVEN_HOME=/usr/local/maven/apache-maven-3.6.3
 export PATH=$MAVEN_HOME/bin:$PATH
 
+
+```
