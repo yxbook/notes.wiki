@@ -57,3 +57,10 @@ export PATH=$MAVEN_HOME/bin:$PATH
 
 
 ```
+
+Centos下git pull免密码操作
+在终端输入以下指令：
+git config --global credential.helper store
+
+然后再次执行pull操作，还是会提示一次输入帐号与密码。
+断开终端链接，重连，再次进行pull操作，直接就拉取代码了，不用再输入帐号密码了
