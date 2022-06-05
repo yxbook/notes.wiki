@@ -50,7 +50,7 @@ java -version
 
 mkdir /usr/local/maven/
 
-wget https://www-us.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz 
+wget https://archive.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 tar -zxvf apache-maven-3.6.3-bin.tar.gz -C /usr/local/maven/
 export MAVEN_HOME=/usr/local/maven/apache-maven-3.6.3
 export PATH=$MAVEN_HOME/bin:$PATH
