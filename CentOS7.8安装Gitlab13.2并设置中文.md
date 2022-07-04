@@ -28,13 +28,13 @@ vi /etc/gitlab/gitlab.rb
 更改数据存放目录
 
 将以下内容取消注释
-
+```
 # git_data_dirs({
 #   "default" => {
 #     "path" => "/mnt/nfs-01/git-data"
 #    }
 # })
-
+```
 更改成你自己对应的数据存放目录，例如我这里将数据存放在/data目录下
 ```
 git_data_dirs({
