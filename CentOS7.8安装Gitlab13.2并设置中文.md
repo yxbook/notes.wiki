@@ -36,13 +36,13 @@ vi /etc/gitlab/gitlab.rb
 # })
 
 更改成你自己对应的数据存放目录，例如我这里将数据存放在/data目录下
-
+```
 git_data_dirs({
   "default" => {
     "path" => "/git-data"
    }
 })
-
+```
 优化进程减少内存占用
 
 将# unicorn['worker_processes'] = 2取消注释，即unicorn['worker_processes'] = 2
