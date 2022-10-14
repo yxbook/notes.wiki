@@ -30,6 +30,13 @@ vim /etc/profile
 
 在末尾添加
 
+# Java11环境变量配置
+export JAVA_HOME=/usr/local/java/jdk-11.0.16
+export PATH=$PATH:$JAVA_HOME/bin
+export CLASSPATH=$JAVA_HOME/lib
+ 
+ 
+# Java8环境变量配置
 export JAVA_HOME=/usr/local/java/jdk1.8.0_221
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
@@ -64,3 +71,5 @@ git config --global credential.helper store
 
 然后再次执行pull操作，还是会提示一次输入帐号与密码。
 断开终端链接，重连，再次进行pull操作，直接就拉取代码了，不用再输入帐号密码了
+
+
